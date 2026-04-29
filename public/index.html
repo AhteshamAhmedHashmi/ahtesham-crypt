@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AHTESHAM-CRYPT // STEALTH FILE ENCRYPTION SYSTEM v2.0.4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CRT Scanline Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Matrix Rain Canvas -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="site-header">
+    <div class="header-glitch" data-text="AHTESHAM-CRYPT">AHTESHAM-CRYPT</div>
+    <div class="header-sub">
+      <span class="blink">▮</span>
+      STEALTH FILE ENCRYPTION SYSTEM v2.0.4
+      <span class="blink">▮</span>
+    </div>
+    <div class="header-stats">
+      <span id="clock" class="stat-item">--:--:--</span>
+      <span class="stat-sep">|</span>
+      <span class="stat-item">AES-256-CBC</span>
+      <span class="stat-sep">|</span>
+      <span class="stat-item">SCRYPT KDF</span>
+      <span class="stat-sep">|</span>
+      <span id="status-dot" class="status-dot online"></span>
+      <span class="stat-item">SYSTEM NOMINAL</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════ MAIN GRID ══════════════════ -->
+  <main class="dashboard-grid">
+
+    <!-- ── PANEL: ENCRYPT FILE ── -->
+    <section class="glass-card" id="panel-encrypt">
+      <div class="card-header">
+        <span class="card-icon">⬡</span>
+        <span class="card-title">FILE ENCRYPTION</span>
+        <span class="card-badge encrypt-badge">LOCK</span>
+      </div>
+
+      <div class="drop-zone" id="encrypt-drop">
+        <div class="drop-icon">&#x25BC;</div>
+        <div class="drop-text">DROP FILE HERE</div>
+        <div class="drop-sub">or click to browse · any format · max 2 GB</div>
+        <input type="file" id="encrypt-file-input" class="hidden-input" />
+      </div>
+
+      <div class="selected-file" id="encrypt-file-info" style="display:none;">
+        <span class="file-icon">▸</span>
+        <span id="encrypt-filename">—</span>
+        <button class="clear-btn" id="encrypt-clear">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="encrypt-password">ACCESS KEY</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔑</span>
+          <input type="password" id="encrypt-password" class="cyber-input"
+                 placeholder="Enter encryption passphrase..." autocomplete="off" />
+          <button class="eye-btn" data-target="encrypt-password">👁</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="encrypt-progress" style="display:none;">
+        <div class="progress-label">
+          <span id="encrypt-progress-text">Initialising...</span>
+          <span id="encrypt-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="encrypt-bar"></div>
+        </div>
+      </div>
+
+      <button class="cyber-btn encrypt-btn" id="btn-encrypt">
+        <span class="btn-icon">⬡</span>
+        ENCRYPT &amp; DOWNLOAD
+        <span class="btn-shimmer"></span>
+      </button>
+    </section>
+
+    <!-- ── PANEL: DECRYPT FILE ── -->
+    <section class="glass-card" id="panel-decrypt">
+      <div class="card-header">
+        <span class="card-icon">⬡</span>
+        <span class="card-title">FILE DECRYPTION</span>
+        <span class="card-badge decrypt-badge">UNLOCK</span>
+      </div>
+
+      <div class="drop-zone" id="decrypt-drop">
+        <div class="drop-icon">&#x25B2;</div>
+        <div class="drop-text">DROP ENCRYPTED FILE</div>
+        <div class="drop-sub">.log and .txt files display text in terminal</div>
+        <input type="file" id="decrypt-file-input" class="hidden-input" />
+      </div>
+
+      <div class="selected-file" id="decrypt-file-info" style="display:none;">
+        <span class="file-icon">▸</span>
+        <span id="decrypt-filename">—</span>
+        <button class="clear-btn" id="decrypt-clear">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="decrypt-password">ACCESS KEY</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔑</span>
+          <input type="password" id="decrypt-password" class="cyber-input"
+                 placeholder="Enter decryption passphrase..." autocomplete="off" />
+          <button class="eye-btn" data-target="decrypt-password">👁</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="decrypt-progress" style="display:none;">
+        <div class="progress-label">
+          <span id="decrypt-progress-text">Initialising...</span>
+          <span id="decrypt-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="decrypt-bar"></div>
+        </div>
+      </div>
+
+      <button class="cyber-btn decrypt-btn" id="btn-decrypt">
+        <span class="btn-icon">⬡</span>
+        DECRYPT FILE
+        <span class="btn-shimmer"></span>
+      </button>
+    </section>
+
+    <!-- ── PANEL: SECRET MEMO ── -->
+    <section class="glass-card wide-card" id="panel-memo">
+      <div class="card-header">
+        <span class="card-icon">⬡</span>
+        <span class="card-title">SECRET MEMO MODULE</span>
+        <span class="card-badge memo-badge">COVERT</span>
+      </div>
+
+      <div class="memo-grid">
+        <div class="memo-left">
+          <label class="field-label" for="memo-text">PLAINTEXT MESSAGE</label>
+          <textarea id="memo-text" class="cyber-textarea"
+                    placeholder="[TYPE CLASSIFIED MESSAGE HERE]&#10;&#10;This memo will be encrypted and saved as 'secret_note.log'&#10;to appear as an ordinary system log file..."></textarea>
+
+          <div class="field-group" style="margin-top:1rem;">
+            <label class="field-label" for="memo-password">MEMO PASSPHRASE</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="memo-password" class="cyber-input"
+                     placeholder="Passphrase for memo encryption..." autocomplete="off" />
+              <button class="eye-btn" data-target="memo-password">👁</button>
+            </div>
+          </div>
+
+          <button class="cyber-btn memo-btn" id="btn-memo-encrypt">
+            <span class="btn-icon">⬡</span>
+            ENCRYPT MEMO → secret_note.log
+            <span class="btn-shimmer"></span>
+          </button>
+        </div>
+
+        <!-- Decrypted Memo Output -->
+        <div class="memo-right">
+          <label class="field-label">DECRYPTED MEMO OUTPUT</label>
+          <div class="memo-output" id="memo-output">
+            <span class="memo-placeholder">&gt;&gt; Decrypted .log / .txt content appears here...</span>
+          </div>
+          <div class="memo-actions" id="memo-actions" style="display:none;">
+            <button class="mini-btn" id="btn-memo-copy">⎘ COPY</button>
+            <button class="mini-btn danger-btn" id="btn-memo-clear">✕ CLEAR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════ TERMINAL ══════════════════ -->
+  <section class="terminal-section">
+    <div class="terminal-header">
+      <span class="term-dot red"></span>
+      <span class="term-dot yellow"></span>
+      <span class="term-dot green"></span>
+      <span class="term-title">// AHTESHAM-CRYPT SYSTEM TERMINAL — LIVE LOG</span>
+      <button class="term-clear-btn" id="btn-term-clear">CLR</button>
+    </div>
+    <div class="terminal-body" id="terminal-body">
+      <!-- Log entries injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="site-footer">
+    <!-- Spacer so page content clears the fixed footer -->
+    <div class="footer-inner">
+
+      <!-- Row 1: Identity -->
+      <div class="footer-row footer-identity">
+        <span class="footer-brand">AHTESHAM-CRYPT</span>
+        <span class="footer-sep">|</span>
+        <span class="footer-role">Lead Security Engineer:&nbsp;
+          <span class="footer-name">Ahtesham Ahmed Hashmi</span>
+        </span>
+      </div>
+
+      <!-- Row 2: Contact + Protocol -->
+      <div class="footer-row footer-meta">
+        <span class="footer-contact">
+          <span class="footer-env-icon" aria-hidden="true">✉</span>
+          <a href="mailto:ahteshamahmedhashmi472009@gmail.com"
+             class="footer-email">ahteshamahmedhashmi472009@gmail.com</a>
+        </span>
+        <span class="footer-sep">|</span>
+        <span class="footer-proto">AES-256-CBC + SCRYPT · CORRUPTION SANDWICH PROTOCOL</span>
+      </div>
+
+      <!-- Row 3: Copyright -->
+      <div class="footer-row footer-copy">
+        <span>© 2024 Ahtesham Ahmed Hashmi</span>
+        <span class="footer-sep">|</span>
+        <span>Developed for Assignment-03</span>
+        <span class="footer-sep">|</span>
+        <span>ALL TRANSMISSIONS ENCRYPTED</span>
+      </div>
+
+    </div>
+
+    <!-- SYSTEM ONLINE blink indicator (bottom-right) -->
+    <div class="footer-online-badge" aria-label="System Online">
+      <span class="online-dot"></span>
+      <span class="online-label">SYSTEM ONLINE</span>
+    </div>
+  </footer>
+
+  <!-- Push content above fixed footer -->
+  <div class="footer-spacer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
